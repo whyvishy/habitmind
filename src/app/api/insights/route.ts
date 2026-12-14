@@ -72,7 +72,7 @@ export async function POST(request: Request) {
       return error(429, "rate_limited", "The AI service is busy. Try again shortly.");
     }
     if (err instanceof Anthropic.APIError) {
-      console.error("Claude API error", err.status, err.message);
+      console.error("AI API error", err.status, err.message);
       return error(502, "upstream", "The AI service returned an error.");
     }
     throw err;

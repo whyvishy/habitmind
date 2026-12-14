@@ -59,7 +59,7 @@ export function InsightsPanel({ analysis, insights }: { analysis: Analysis; insi
     <div className="space-y-6">
       <Card
         title="AI coach"
-        subtitle="A personalised weekly plan, written by Claude from your stats"
+        subtitle="A personalised weekly plan, written by the AI coach from your stats"
         aside={
           aiEnabled && (
             <button

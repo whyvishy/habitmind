@@ -1,11 +1,11 @@
 # HabitMind 🧠
 
-**A personalised habit tracker with AI insights.** Check off your habits each day. HabitMind finds the patterns in your history, like weak weekdays, habits that are slipping, streaks about to break, and habits that tend to happen together. It then turns them into concrete suggestions. With an Anthropic API key, it also writes a weekly coaching plan with Claude.
+**A personalised habit tracker with AI insights.** Check off your habits each day. HabitMind finds the patterns in your history, like weak weekdays, habits that are slipping, streaks about to break, and habits that tend to happen together. It then turns them into concrete suggestions. With an AI provider API key, it also writes a weekly coaching plan.
 
 [![CI](https://github.com/pastbologanesh0101/habitmind/actions/workflows/ci.yml/badge.svg)](https://github.com/pastbologanesh0101/habitmind/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js_16-000?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=fff)
-![Claude API](https://img.shields.io/badge/Claude_API-d97757)
+![AI API](https://img.shields.io/badge/AI_API-d97757)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 **Live demo:** https://habitmind-ai.vercel.app. Click **Load demo data** to see eight weeks of history with patterns built in.
@@ -28,13 +28,13 @@
   | 🪶 Too big | < 40% completion after a week, so shrink it |
   | 🏆 Locked in | ≥ 85% over 2+ weeks, so use it as an anchor for habit stacking |
 
-- **AI coach (Claude)**: a structured weekly plan with a focus habit, 2–4 suggestions that each cite a number, a 7-day experiment, and a closing note
+- **AI coach**: a structured weekly plan with a focus habit, 2–4 suggestions that each cite a number, a 7-day experiment, and a closing note
 - **Private by default**: the habit log lives in `localStorage`. The AI coach receives aggregated stats only (rates, streaks, weekday names), never the day-by-day log. A unit test enforces this.
 
 ## How the AI part works
 
 ```
-browser                                   server (/api/insights)                 Claude
+browser                                   server (/api/insights)                 AI model
 ───────                                   ──────────────────────                 ──────
 habits ─► analyze() ─► toCoachRequest() ─► zod validate (≤20 habits, bounds)
           (pure TS)    aggregates only     per-IP rate limit (5/min)
@@ -61,7 +61,7 @@ src/
 │   ├── rate-limit.ts   fixed-window limiter for the paid endpoint
 │   ├── demo.ts         seeded (deterministic) 8-week demo history
 │   └── storage.ts      localStorage persistence (swappable for a backend)
-├── app/api/insights/   Claude route handler (GET status, POST coach)
+├── app/api/insights/   AI coach route handler (GET status, POST coach)
 └── components/         Today list, heatmap, weekday bars, insights panel
 ```
 
