@@ -11,10 +11,12 @@ import { rateLimit } from "@/lib/rate-limit";
 export const maxDuration = 60;
 
 // The model is configured per deployment (AI_COACH_MODEL), so no model name lives in the code.
-const MODEL = process.env.AI_COACH_MODEL ?? "";
+function model(): string {
+  return process.env.AI_COACH_MODEL ?? "";
+}
 
 function aiEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY) && Boolean(MODEL);
+  return Boolean(process.env.ANTHROPIC_API_KEY) && Boolean(model());
 }
 
 function error(status: number, code: string, message: string) {
@@ -22,7 +24,7 @@ function error(status: number, code: string, message: string) {
 }
 
 export async function GET() {
-  return Response.json({ enabled: aiEnabled(), model: aiEnabled() ? MODEL : null });
+  return Response.json({ enabled: aiEnabled(), model: aiEnabled() ? model() : null });
 }
 
 export async function POST(request: Request) {
@@ -49,7 +51,7 @@ export async function POST(request: Request) {
   const client = new Anthropic();
   try {
     const response = await client.beta.messages.parse({
-      model: MODEL,
+      model: model(),
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
