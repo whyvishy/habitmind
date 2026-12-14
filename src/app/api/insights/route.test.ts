@@ -4,6 +4,8 @@ import { toCoachRequest } from "@/lib/coach";
 import { demoHabits } from "@/lib/demo";
 import { GET, POST } from "./route";
 
+process.env.AI_COACH_MODEL = "test-model"; // the coach is enabled only when a model is configured
+
 const payload = toCoachRequest(analyze(demoHabits("2026-09-28"), "2026-09-28"));
 
 function post(body: unknown, ip = `ip-${Math.random()}`) {

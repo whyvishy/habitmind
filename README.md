@@ -38,7 +38,7 @@ browser                                   server (/api/insights)                
 ───────                                   ──────────────────────                 ──────
 habits ─► analyze() ─► toCoachRequest() ─► zod validate (≤20 habits, bounds)
           (pure TS)    aggregates only     per-IP rate limit (5/min)
-                                           messages.parse() ──────────────────► claude-opus-5-5
+                                           messages.parse() ──────────────────► $AI_COACH_MODEL
                                              • structured output (zod schema)     effort: medium
                                              • server-side refusal fallback
                                            ◄── typed CoachReport ◄──────────────

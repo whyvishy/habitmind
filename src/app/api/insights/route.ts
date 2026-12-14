@@ -10,10 +10,11 @@ import { rateLimit } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
-const MODEL = "claude-opus-5-5";
+// The model is configured per deployment (AI_COACH_MODEL), so no model name lives in the code.
+const MODEL = process.env.AI_COACH_MODEL ?? "";
 
 function aiEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return Boolean(process.env.ANTHROPIC_API_KEY) && Boolean(MODEL);
 }
 
 function error(status: number, code: string, message: string) {
@@ -26,7 +27,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!aiEnabled()) {
-    return error(503, "ai_disabled", "No ANTHROPIC_API_KEY is configured on this deployment.");
+    return error(503, "ai_disabled", "The AI coach needs ANTHROPIC_API_KEY and AI_COACH_MODEL on this deployment.");
   }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
